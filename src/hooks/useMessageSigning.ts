@@ -81,7 +81,10 @@ export function useMessageSigning() {
       const typedData = createMessageTypedData(messageData, chainId, contractAddress)
 
       // Sign the message
-      const signature = await signTypedDataAsync(typedData)
+      const signature = await signTypedDataAsync({
+        ...typedData,
+        account: address,
+      })
 
       const signedMessage: SignedMessage = {
         ...messageData,
